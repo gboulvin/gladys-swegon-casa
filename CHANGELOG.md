@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
 ### Added
 
 - First version of the Swegon CASA integration: local Modbus TCP link to the unit (temperatures, CO2, humidity, fan speeds, bypass, defrost, service hours), with fan mode, temperature setpoint and fireplace commands.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices and the Open-Meteo example.
 
-[Unreleased]: https://github.com/gboulvin/gladys-swegon-casa/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-swegon-casa/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-swegon-casa/releases/tag/v1.1.0
