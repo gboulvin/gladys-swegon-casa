@@ -1,6 +1,6 @@
 {
   "name": "gladys-swegon-casa",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Swegon CASA ventilation unit integration for Gladys Assistant (local Modbus TCP).",
   "type": "module",
