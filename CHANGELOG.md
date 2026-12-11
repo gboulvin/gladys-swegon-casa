@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Swegon CASA integration, created from the Gladys JavaScript template.
+- First version of the Swegon CASA integration: local Modbus TCP link to the unit (temperatures, CO2, humidity, fan speeds, bypass, defrost, service hours), with fan mode, temperature setpoint and fireplace commands.
+- Scene triggers (fan mode changed, defrost started, service due), scene actions (set fan mode, set temperature, fireplace function, refresh) and a dashboard widget.
+- Configuration check button, documentation in English, French, German and Spanish, and a cover image.
+
+### Removed
+
+- The template demo devices and the Open-Meteo example.
 
 [Unreleased]: https://github.com/gboulvin/gladys-swegon-casa/commits/main

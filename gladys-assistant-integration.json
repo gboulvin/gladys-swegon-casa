@@ -3,176 +3,492 @@
   "type": "device",
   "name": "Swegon CASA",
   "description": {
-    "en": "Ventilation Swegon",
-    "fr": "Intégration Swegon CASA pour Gladys Assistant.",
-    "de": "Swegon CASA-Integration für Gladys Assistant.",
-    "es": "Integración de Swegon CASA para Gladys Assistant."
+    "en": "Control and monitor your Swegon CASA ventilation unit locally over Modbus TCP",
+    "fr": "Pilotez et suivez votre ventilation Swegon CASA en local via Modbus TCP",
+    "de": "Swegon CASA Lüftung lokal per Modbus TCP steuern und überwachen",
+    "es": "Controle y supervise su ventilación Swegon CASA en local por Modbus TCP"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-swegon-casa:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-swegon-casa/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "The unit is read over Modbus TCP, through the Modbus gateway of the unit or a serial-to-Ethernet converter wired to its Modbus terminals. Enter its address below.",
+        "fr": "L'unité est lue en Modbus TCP, via la passerelle Modbus de l'unité ou un convertisseur série-Ethernet relié à ses bornes Modbus. Indiquez son adresse ci-dessous.",
+        "de": "Das Gerät wird per Modbus TCP gelesen, über sein Modbus-Gateway oder einen an die Modbus-Klemmen angeschlossenen Seriell-Ethernet-Wandler. Geben Sie unten die Adresse ein.",
+        "es": "La unidad se lee por Modbus TCP, mediante su pasarela Modbus o un conversor serie-Ethernet conectado a sus bornes Modbus. Indique su dirección abajo."
+      }
     },
     {
-      "key": "latitude",
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Unit address",
+        "fr": "Adresse de l'unité",
+        "de": "Adresse des Geräts",
+        "es": "Dirección de la unidad"
+      },
+      "description": {
+        "en": "IP address or host name of the Modbus TCP gateway.",
+        "fr": "Adresse IP ou nom d'hôte de la passerelle Modbus TCP.",
+        "de": "IP-Adresse oder Hostname des Modbus-TCP-Gateways.",
+        "es": "Dirección IP o nombre de host de la pasarela Modbus TCP."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Modbus port",
+        "fr": "Port Modbus",
+        "de": "Modbus-Port",
+        "es": "Puerto Modbus"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 502,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "slave_id",
+      "type": "number",
+      "label": {
+        "en": "Modbus slave id",
+        "fr": "Identifiant esclave Modbus",
+        "de": "Modbus-Slave-ID",
+        "es": "ID de esclavo Modbus"
+      },
+      "description": {
+        "en": "16 on most CASA units; check the Modbus menu of your unit.",
+        "fr": "16 sur la plupart des unités CASA ; voir le menu Modbus de votre unité.",
+        "de": "16 bei den meisten CASA-Geräten; siehe Modbus-Menü Ihres Geräts.",
+        "es": "16 en la mayoría de unidades CASA; consulte el menú Modbus de su unidad."
+      },
+      "required": false,
+      "default": 16,
+      "min": 1,
+      "max": 247
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the unit is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'unité, en secondes (une minute minimum).",
+        "de": "Wie oft das Gerät gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la unidad, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "fan_mode_changed",
+      "label": {
+        "en": "Fan mode changed",
+        "fr": "Mode de ventilation modifié",
+        "de": "Lüftungsmodus geändert",
+        "es": "Modo de ventilación cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The ventilation switched to another mode (away, home, boost).",
+        "fr": "La ventilation est passée dans un autre mode (absence, présence, intensif).",
+        "de": "Die Lüftung wechselte in einen anderen Modus (abwesend, anwesend, intensiv).",
+        "es": "La ventilación cambió de modo (ausente, en casa, intensivo)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Gerät",
+            "es": "Unidad"
+          }
         },
         {
-          "key": "target",
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "away",
+              "label": {
+                "en": "Away",
+                "fr": "Absence",
+                "de": "Abwesend",
+                "es": "Ausente"
+              }
+            },
+            {
+              "value": "home",
+              "label": {
+                "en": "Home",
+                "fr": "Présence",
+                "de": "Anwesend",
+                "es": "En casa"
+              }
+            },
+            {
+              "value": "boost",
+              "label": {
+                "en": "Boost",
+                "fr": "Intensif",
+                "de": "Intensiv",
+                "es": "Intensivo"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "defrost_started",
+      "label": {
+        "en": "Defrost started",
+        "fr": "Dégivrage démarré",
+        "de": "Abtauung gestartet",
+        "es": "Desescarche iniciado"
+      },
+      "description": {
+        "en": "The unit started a defrost cycle of the heat exchanger.",
+        "fr": "L'unité a lancé un cycle de dégivrage de l'échangeur.",
+        "de": "Das Gerät hat einen Abtauzyklus des Wärmetauschers gestartet.",
+        "es": "La unidad inició un ciclo de desescarche del intercambiador."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Gerät",
+            "es": "Unidad"
+          }
+        }
+      ]
+    },
+    {
+      "key": "service_due",
+      "label": {
+        "en": "Service due",
+        "fr": "Entretien à effectuer",
+        "de": "Wartung fällig",
+        "es": "Mantenimiento pendiente"
+      },
+      "description": {
+        "en": "The hours left before the next service (filters) reached zero.",
+        "fr": "Les heures avant le prochain entretien (filtres) sont écoulées.",
+        "de": "Die Stunden bis zur nächsten Wartung (Filter) sind abgelaufen.",
+        "es": "Se agotaron las horas hasta el próximo mantenimiento (filtros)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Gerät",
+            "es": "Unidad"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_fan_mode",
+      "label": {
+        "en": "Set the fan mode",
+        "fr": "Régler le mode de ventilation",
+        "de": "Lüftungsmodus einstellen",
+        "es": "Ajustar el modo de ventilación"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Switch the unit to away, home or boost.",
+        "fr": "Passe l'unité en mode absence, présence ou intensif.",
+        "de": "Schaltet das Gerät auf abwesend, anwesend oder intensiv.",
+        "es": "Cambia la unidad a ausente, en casa o intensivo."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
+          "key": "mode",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "away",
+              "label": {
+                "en": "Away",
+                "fr": "Absence",
+                "de": "Abwesend",
+                "es": "Ausente"
+              }
+            },
+            {
+              "value": "home",
+              "label": {
+                "en": "Home",
+                "fr": "Présence",
+                "de": "Anwesend",
+                "es": "En casa"
+              }
+            },
+            {
+              "value": "boost",
+              "label": {
+                "en": "Boost",
+                "fr": "Intensif",
+                "de": "Intensiv",
+                "es": "Intensivo"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Applied mode",
+            "fr": "Mode appliqué",
+            "de": "Angewendeter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_temperature",
+      "label": {
+        "en": "Set the temperature setpoint",
+        "fr": "Régler la consigne de température",
+        "de": "Solltemperatur einstellen",
+        "es": "Ajustar la consigna de temperatura"
+      },
+      "description": {
+        "en": "Set the supply air setpoint, from 16 to 23 °C.",
+        "fr": "Règle la consigne de soufflage, de 16 à 23 °C.",
+        "de": "Stellt die Zuluft-Solltemperatur von 16 bis 23 °C ein.",
+        "es": "Ajusta la consigna de impulsión, de 16 a 23 °C."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Setpoint (°C)",
+            "fr": "Consigne (°C)",
+            "de": "Sollwert (°C)",
+            "es": "Consigna (°C)"
+          },
+          "required": true,
+          "default": 20,
+          "min": 16,
+          "max": 23
+        }
+      ],
+      "outputs": [
+        {
+          "key": "setpoint",
+          "type": "number",
+          "label": {
+            "en": "Applied setpoint",
+            "fr": "Consigne appliquée",
+            "de": "Angewendeter Sollwert",
+            "es": "Consigna aplicada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_fireplace",
+      "label": {
+        "en": "Fireplace function",
+        "fr": "Fonction cheminée",
+        "de": "Kaminfunktion",
+        "es": "Función chimenea"
+      },
+      "description": {
+        "en": "Turn the fireplace function (pressure balance) on or off.",
+        "fr": "Active ou désactive la fonction cheminée (équilibre de pression).",
+        "de": "Schaltet die Kaminfunktion (Druckausgleich) ein oder aus.",
+        "es": "Activa o desactiva la función chimenea (equilibrio de presión)."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Activée",
+                "de": "Ein",
+                "es": "Activada"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Désactivée",
+                "de": "Aus",
+                "es": "Desactivada"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "active",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Function active",
+            "fr": "Fonction active",
+            "de": "Funktion aktiv",
+            "es": "Función activa"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh",
+      "label": {
+        "en": "Refresh the unit",
+        "fr": "Rafraîchir l'unité",
+        "de": "Gerät aktualisieren",
+        "es": "Actualizar la unidad"
+      },
+      "description": {
+        "en": "Read the unit now instead of waiting for the next poll.",
+        "fr": "Lit l'unité maintenant sans attendre le prochain cycle.",
+        "de": "Liest das Gerät sofort, ohne den nächsten Abruf abzuwarten.",
+        "es": "Lee la unidad ahora sin esperar al siguiente ciclo."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "fan_mode",
+          "type": "string",
+          "label": {
+            "en": "Fan mode",
+            "fr": "Mode de ventilation",
+            "de": "Lüftungsmodus",
+            "es": "Modo de ventilación"
+          }
+        },
+        {
+          "key": "supply_air_temperature",
+          "type": "number",
+          "label": {
+            "en": "Supply air (°C)",
+            "fr": "Air soufflé (°C)",
+            "de": "Zuluft (°C)",
+            "es": "Aire de impulsión (°C)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "unit_status",
+      "label": {
+        "en": "Ventilation",
+        "fr": "Ventilation",
+        "de": "Lüftung",
+        "es": "Ventilación"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Supply air, CO2, unit state and one-tap fan modes.",
+        "fr": "Air soufflé, CO2, état de l'unité et modes de ventilation en un geste.",
+        "de": "Zuluft, CO2, Gerätestatus und Lüftungsmodi per Fingertipp.",
+        "es": "Aire de impulsión, CO2, estado de la unidad y modos con un toque."
+      },
+      "icon": "wind",
       "action_timeout_seconds": 15
     }
   ]
