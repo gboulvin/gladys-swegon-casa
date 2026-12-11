@@ -2,7 +2,7 @@
   "name": "gladys-swegon-casa",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Swegon CASA ventilation unit integration for Gladys Assistant (local Modbus TCP).",
   "type": "module",
   "main": "index.js",
   "scripts": {
